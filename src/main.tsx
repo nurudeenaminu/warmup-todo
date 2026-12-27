@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { Lists } from './Lists'
 import { supabase } from './supabase'
 import './style.css'
+import { ThemeToggle } from './ThemeToggle'
 
 // Username accounts are stored as addresses on this domain. No mail is ever sent to them.
 const USERNAME_DOMAIN = '@users.warmup-todo.pages.dev'
@@ -56,6 +57,10 @@ function Auth() {
         {error && <p className="error" role="alert">{error}</p>}
         <button disabled={busy}>{signup ? 'Sign up' : 'Log in'}</button>
       </form>
+      <button className="github" onClick={async () => {
+        const { error } = await supabase.auth.signInWithOAuth({ provider: 'github', options: { redirectTo: window.location.origin } })
+        if (error) setError('GitHub sign-in could not start. Try again.')
+      }}>Continue with GitHub</button>
       <button className="link" onClick={() => { setSignup(!signup); setError('') }}>
         {signup ? 'I already have an account' : 'Create a new account'}
       </button>
@@ -73,6 +78,7 @@ function App() {
   if (session === undefined) return <p className="loading">Loading…</p>
   return (
     <>
+      <ThemeToggle />
       {session ? <Lists key={session.user.id} email={(session.user.email ?? '').replace(USERNAME_DOMAIN, '')} /> : <Auth />}
       <footer>Built by Group 69</footer>
     </>

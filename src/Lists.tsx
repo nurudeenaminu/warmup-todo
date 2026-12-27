@@ -13,7 +13,7 @@ export function Lists({ email }: { email: string }) {
   const load = useCallback(async () => {
     const [l, i] = await Promise.all([
       supabase.from('lists').select('id,name').order('created_at'),
-      supabase.from('items').select('id,list_id,text,done,due_date').order('created_at'),
+      supabase.from('items').select('id,list_id,text,done,due_date,position').order('position'),
     ])
     if (l.error || i.error) return setError('Could not load your lists. Check your connection and refresh.')
     setLists(l.data)
@@ -49,8 +49,8 @@ export function Lists({ email }: { email: string }) {
           <div className="toast" role="status">
             <span>Deleted "{removed.text}"</span>
             <button onClick={async () => {
-              const { list_id, text, done, due_date } = removed
-              if (await run(supabase.from('items').insert({ list_id, text, done, due_date }))) setRemoved(undefined)
+              const { list_id, text, done, due_date, position } = removed
+              if (await run(supabase.from('items').insert({ list_id, text, done, due_date, position }))) setRemoved(undefined)
             }}><Icon name="boomerang" />Undo</button>
           </div>
         )}
@@ -103,6 +103,18 @@ function ListCard({ list, items, run, onRemove }: { list: List; items: Item[]; r
     .filter(i => filter === 'All' || i.done === (filter === 'Done'))
     .sort((a, b) => Number(a.done) - Number(b.done))
 
+  // Places an item where the target is. Open and done items stay in their own groups.
+  function move(id: string, targetId?: string) {
+    const from = shown.findIndex(i => i.id === id)
+    const to = shown.findIndex(i => i.id === targetId)
+    if (from < 0 || to < 0 || from === to || shown[from].done !== shown[to].done) return
+    const order = shown.filter(i => i.id !== id)
+    order.splice(to, 0, shown[from])
+    const [prev, next] = [order[to - 1], order[to + 1]].map(i => i?.done === shown[from].done ? i.position : undefined)
+    const position = prev !== undefined && next !== undefined ? (prev + next) / 2 : prev !== undefined ? prev + 1 : next! - 1
+    void run(supabase.from('items').update({ position }).eq('id', id))
+  }
+
   return (
     <section>
       {renaming ? (
@@ -128,19 +140,44 @@ function ListCard({ list, items, run, onRemove }: { list: List; items: Item[]; r
           <button className="link" onClick={() => run(supabase.from('items').delete().eq('list_id', list.id).eq('done', true))}>Clear completed</button>
         )}
       </div>
-      <ul>{shown.map(item => <ItemRow key={item.id} item={item} run={run} onRemove={onRemove} />)}</ul>
+      <ul>{shown.map((item, n) => <ItemRow key={item.id} item={item} run={run} onRemove={onRemove}
+        onDrop={target => move(item.id, target)} onStep={step => move(item.id, shown[n + step]?.id)} />)}</ul>
     </section>
   )
 }
 
-function ItemRow({ item, run, onRemove }: { item: Item; run: Run; onRemove: (item: Item) => void }) {
+// Highlights the dragged row and the row under the pointer. Returns that target row's id.
+function mark(grip: HTMLElement, x?: number, y?: number) {
+  document.querySelectorAll('.over, .dragging').forEach(el => el.classList.remove('over', 'dragging'))
+  if (x === undefined || y === undefined) return
+  const source = grip.closest('li')
+  const target = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-item]')
+  source?.classList.add('dragging')
+  // Only rows in the same list and the same open or done group accept a drop.
+  if (target && target !== source && target.parentElement === source?.parentElement && target.classList.contains('done') === source?.classList.contains('done')) {
+    target.classList.add('over')
+    return target.dataset.item
+  }
+}
+
+function ItemRow({ item, run, onRemove, onDrop, onStep }: { item: Item; run: Run; onRemove: (item: Item) => void; onDrop: (targetId?: string) => void; onStep: (step: number) => void }) {
   const [editing, setEditing] = useState(false)
   const update = (patch: Partial<Item>) => run(supabase.from('items').update(patch).eq('id', item.id))
   const overdue = !item.done && !!item.due_date && item.due_date < new Date().toLocaleDateString('en-CA')
 
   if (editing) return <li><EditForm initial={item.text} max={500} onSave={text => update({ text })} onCancel={() => setEditing(false)} /></li>
   return (
-    <li className={item.done ? 'done' : overdue ? 'overdue' : ''}>
+    <li data-item={item.id} className={item.done ? 'done' : overdue ? 'overdue' : ''}>
+      <button className="grip" aria-label={`Move ${item.text}. Use the up and down arrow keys.`} title="Drag to reorder"
+        onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); mark(e.currentTarget, e.clientX, e.clientY) }}
+        onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) mark(e.currentTarget, e.clientX, e.clientY) }}
+        onPointerCancel={e => mark(e.currentTarget)}
+        onPointerUp={e => { const target = mark(e.currentTarget, e.clientX, e.clientY); mark(e.currentTarget); onDrop(target) }}
+        onKeyDown={e => {
+          if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return
+          e.preventDefault()
+          onStep(e.key === 'ArrowUp' ? -1 : 1)
+        }}><Icon name="grip" /></button>
       <label className="check">
         <input type="checkbox" checked={item.done} onChange={() => update({ done: !item.done })} />
         <span>{item.text}</span>

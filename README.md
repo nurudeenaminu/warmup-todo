@@ -16,14 +16,15 @@ This is a shared demo account. Please do not store anything private in it.
 
 ## Features
 
-- Sign up and log in with a username or an email address. Sessions survive page refreshes.
+- Sign up and log in with a username or an email address, or continue with GitHub. Sessions survive page refreshes.
 - Create, rename and delete lists, with a confirmation before a list is removed.
 - Add, edit, complete and delete items. Completed items are struck through and moved to the bottom.
 - Open counts and a progress bar on every list.
 - Due dates with overdue highlighting.
 - All, Open and Done filters, plus "Clear completed".
 - Undo for a deleted item.
-- Automatic dark mode, a phone friendly layout, labelled icon buttons and visible keyboard focus.
+- Drag items to reorder them, or focus the grip and use the arrow keys.
+- Light and dark themes with a toggle that remembers your choice, a phone friendly layout, labelled icon buttons and visible keyboard focus.
 
 ## Security
 
@@ -48,6 +49,9 @@ You need Node 22 and a Supabase project.
 1. Run `supabase/schema.sql` in the Supabase SQL editor.
 2. In Authentication settings, turn off **Confirm email**.
 3. Copy `.env.example` to `.env` and add your project URL and publishable key.
+
+For GitHub sign-in, create a GitHub OAuth app with the callback URL `https://YOUR-PROJECT.supabase.co/auth/v1/callback`, enable the GitHub provider in Supabase with its client ID and secret, and add your app addresses to the Supabase redirect URLs.
+
 4. Run `npm install`, then `npm run dev`.
 
 To deploy your own copy, create a Cloudflare Pages project with build command `npm run build`, output directory `dist` and both variables from `.env`. Replace the Supabase address in `public/_headers` with yours.
@@ -55,9 +59,10 @@ To deploy your own copy, create a Cloudflare Pages project with build command `n
 ## Known issues
 
 - Email addresses are not verified and there is no password reset. Username accounts have no recovery route.
+- Because addresses are unverified, someone could register an email they do not own, and a later GitHub sign-in with that address may join the same account.
 - Up to 1000 lists and 1000 items are loaded per user.
 - Changes made on another device appear after a refresh or your next change.
-- An undone item returns to the end of its list.
+- Open and done items are reordered within their own groups.
 - Free Supabase projects can pause when idle. The daily ping reduces that risk.
 - There are no automated browser tests yet. Each security test run leaves two empty test users in the database.
 

@@ -8,4 +8,4 @@ if (!url || !key) throw new Error('Missing VITE_SUPABASE_URL or VITE_SUPABASE_PU
 export const supabase = createClient(url, key)
 
 export type List = { id: string; name: string }
-export type Item = { id: string; list_id: string; text: string; done: boolean; due_date: string | null }
+export type Item = { id: string; list_id: string; text: string; done: boolean; due_date: string | null; position: number }

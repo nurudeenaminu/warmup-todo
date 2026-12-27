@@ -12,6 +12,7 @@ create table public.items (
   text text not null check (char_length(btrim(text)) between 1 and 500),
   done boolean not null default false,
   due_date date,
+  position double precision not null default extract(epoch from clock_timestamp()),
   created_at timestamptz not null default now(),
   foreign key (list_id, user_id) references public.lists (id, user_id) on delete cascade
 );
