@@ -1,6 +1,14 @@
 :root { color-scheme: light; --bg: #e9f2ee; --card: #fff; --ink: #102a26; --soft: #4f6b65; --line: #cbded7; --accent: #0b6e5f; --mark: #ffc857; --bad: #b3123a; }
 :root[data-theme=dark] { color-scheme: dark; --bg: #0b1a19; --card: #122826; --ink: #e9f7f2; --soft: #9bbdb4; --line: #25433f; --accent: #6bdcc0; --bad: #ff91a6; }
-.topbar { display: flex; justify-content: flex-end; padding: .5rem 1rem 0; }
+.topbar { display: flex; justify-content: flex-end; align-items: center; gap: .75rem; padding: .5rem 1rem 0; }
+.topbar a { text-decoration: none; }
+a { color: var(--accent); }
+.guide { max-width: 40rem; }
+.guide ol { list-style: none; padding: 0; }
+.guide li { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem; margin-bottom: .75rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.guide li .icon { width: 1.8rem; height: 1.8rem; color: var(--accent); }
+.guide h2 { font-size: 1.1rem; }
+.guide p { margin: .25rem 0 0; }
 .grip { float: left; width: 1.8rem; height: 1.8rem; margin-right: .3rem; padding: 0; background: none; color: var(--soft); cursor: grab; touch-action: none; }
 .grip:active { cursor: grabbing; color: var(--accent); }
 li.dragging { opacity: .5; }

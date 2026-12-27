@@ -20,6 +20,7 @@ This is a shared demo account. Please do not store anything private in it.
 - Create, rename and delete lists, with a confirmation before a list is removed.
 - Add, edit, complete and delete items. Completed items are struck through and moved to the bottom.
 - Open counts and a progress bar on every list.
+- A built-in "How it works" walkthrough.
 - Due dates with overdue highlighting.
 - All, Open and Done filters, plus "Clear completed".
 - Undo for a deleted item.

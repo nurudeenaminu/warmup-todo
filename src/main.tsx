@@ -5,6 +5,7 @@ import { Lists } from './Lists'
 import { supabase } from './supabase'
 import './style.css'
 import { ThemeToggle } from './ThemeToggle'
+import { Guide } from './Guide'
 
 // Username accounts are stored as addresses on this domain. No mail is ever sent to them.
 const USERNAME_DOMAIN = '@users.warmup-todo.pages.dev'
@@ -75,11 +76,17 @@ function App() {
     const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s))
     return () => data.subscription.unsubscribe()
   }, [])
+  const [hash, setHash] = useState(window.location.hash)
+  useEffect(() => {
+    const onHash = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
   if (session === undefined) return <p className="loading">Loading…</p>
   return (
     <>
       <ThemeToggle />
-      {session ? <Lists key={session.user.id} email={(session.user.email ?? '').replace(USERNAME_DOMAIN, '')} /> : <Auth />}
+      {hash === '#guide' ? <Guide /> : session ? <Lists key={session.user.id} email={(session.user.email ?? '').replace(USERNAME_DOMAIN, '')} /> : <Auth />}
       <footer>Built by Group 69</footer>
     </>
   )

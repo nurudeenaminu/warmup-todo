@@ -16,6 +16,7 @@ export function ThemeToggle() {
   const next = theme === 'dark' ? 'light' : 'dark'
   return (
     <div className="topbar">
+      <a className="link" href="#guide">How it works</a>
       <button className="link" onClick={() => {
         setTheme(next)
         try { localStorage.setItem('theme', next) } catch { /* storage blocked */ }
