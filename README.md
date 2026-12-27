@@ -1,29 +1,62 @@
-# Tick: to-do lists with accounts
+# Tick
 
-Sign up with email and password, create, rename and delete lists, and manage items (add, edit, complete, delete, due dates with overdue highlighting, All/Open/Done filter, clear completed). Dark mode follows the device setting.
+Built by **Group 69**.
 
-## Stack and hosting
-React 18, TypeScript and Vite. Supabase (Auth and Postgres). Cloudflare Workers static assets.
+A focused to-do list app with private accounts, built so your lists follow you across devices.
 
-Data isolation is enforced in the database with Row Level Security; see `supabase/schema.sql`.
+**Live app:** https://warmup-todo.pages.dev
 
-## Run locally
-Requires Node 22.
+## Try it
 
-1. Create a Supabase project and run `supabase/schema.sql` in its SQL editor.
-2. Under Authentication, turn off "Confirm email".
-3. Copy `.env.example` to `.env` and fill in your project URL and publishable key.
-4. `npm install` then `npm run dev`.
+| Username | Password |
+|---|---|
+| `judge` | `TickDemo-4821` |
 
-## Deploy
-In Cloudflare, create a Worker from this repository. Build command `npm run build`, deploy command `npx wrangler deploy`. Add both `VITE_` values as build variables.
+This is a shared demo account. Please do not store anything private in it.
 
-## Test account
-Email: TODO
-Password: TODO
+## Features
+
+- Sign up and log in with a username or an email address. Sessions survive page refreshes.
+- Create, rename and delete lists, with a confirmation before a list is removed.
+- Add, edit, complete and delete items. Completed items are struck through and moved to the bottom.
+- Open counts and a progress bar on every list.
+- Due dates with overdue highlighting.
+- All, Open and Done filters, plus "Clear completed".
+- Undo for a deleted item.
+- Automatic dark mode, a phone friendly layout, labelled icon buttons and visible keyboard focus.
+
+## Security
+
+- **Isolation lives in the database.** Row Level Security limits every read and write to the owner. A composite foreign key stops an item from being attached to another user's list. See [`supabase/schema.sql`](supabase/schema.sql).
+- **Passwords** are hashed by Supabase Auth and never stored by this app.
+- **Secrets** stay out of the repository. The browser uses only the publishable key, supplied at build time.
+- **Transport and headers:** HTTPS only, with a Content Security Policy in [`public/_headers`](public/_headers).
+
+## Stack
+
+| Layer | Choice |
+|---|---|
+| Interface | React 18, TypeScript, Vite |
+| Accounts and data | Supabase (Auth, Postgres) |
+| Hosting | Cloudflare Pages, redeployed on every push to `main` |
+| Automation | GitHub Actions: build check and a daily database ping |
+
+## Run it locally
+
+You need Node 22 and a Supabase project.
+
+1. Run `supabase/schema.sql` in the Supabase SQL editor.
+2. In Authentication settings, turn off **Confirm email**.
+3. Copy `.env.example` to `.env` and add your project URL and publishable key.
+4. Run `npm install`, then `npm run dev`.
+
+To deploy your own copy, create a Cloudflare Pages project with build command `npm run build`, output directory `dist` and both variables from `.env`. Replace the Supabase address in `public/_headers` with yours.
 
 ## Known issues
-- Email addresses are not verified, and there is no password reset.
-- The app loads at most 1000 lists and 1000 items per user.
-- Changes from another device appear after a refresh or your next change.
-- Free Supabase projects can pause when idle. A daily GitHub Actions ping reduces this risk.
+
+- Email addresses are not verified and there is no password reset. Username accounts have no recovery route.
+- Up to 1000 lists and 1000 items are loaded per user.
+- Changes made on another device appear after a refresh or your next change.
+- An undone item returns to the end of its list.
+- Free Supabase projects can pause when idle. The daily ping reduces that risk.
+- CI checks that the app builds. There are no automated browser tests yet.
