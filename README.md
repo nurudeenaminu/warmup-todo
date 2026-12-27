@@ -39,7 +39,7 @@ This is a shared demo account. Please do not store anything private in it.
 | Interface | React 18, TypeScript, Vite |
 | Accounts and data | Supabase (Auth, Postgres) |
 | Hosting | Cloudflare Pages, redeployed on every push to `main` |
-| Automation | GitHub Actions: build check and a daily database ping |
+| Automation | GitHub Actions: build, two-user security tests and a daily database ping |
 
 ## Run it locally
 
@@ -59,4 +59,8 @@ To deploy your own copy, create a Cloudflare Pages project with build command `n
 - Changes made on another device appear after a refresh or your next change.
 - An undone item returns to the end of its list.
 - Free Supabase projects can pause when idle. The daily ping reduces that risk.
-- CI checks that the app builds. There are no automated browser tests yet.
+- There are no automated browser tests yet. Each security test run leaves two empty test users in the database.
+
+## Tests
+
+`npm test` creates two users against the live Supabase project and checks that neither signed-out visitors nor another user can read or change the first user's data. It needs Node 22.9 or newer and the values in `.env`.

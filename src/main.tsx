@@ -14,6 +14,7 @@ function Auth() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [show, setShow] = useState(false)
 
   async function submit(e: FormEvent) {
     e.preventDefault()
@@ -37,17 +38,28 @@ function Auth() {
 
   return (
     <main className="auth">
-      <h1>Tick</h1>
-      <p>{signup ? 'Create an account to start your lists.' : 'Log in to see your lists.'}</p>
+      <div className="intro">
+        <h1>Tick</h1>
+        <p>Write it down. Tick it off. Find it on any device.</p>
+        <ul aria-hidden="true">
+          <li className="ticked">Create your account</li>
+          <li>Name your first list</li>
+          <li>Tick off one thing</li>
+        </ul>
+      </div>
+      <div className="panel">
+      <h2>{signup ? 'Create your account' : 'Welcome back'}</h2>
       <form onSubmit={submit} noValidate>
         <label>Username or email<input autoComplete="username" autoCapitalize="none" value={email} onChange={e => setEmail(e.target.value)} /></label>
-        <label>Password<input type="password" autoComplete={signup ? 'new-password' : 'current-password'} value={password} onChange={e => setPassword(e.target.value)} /></label>
+        <label>Password<input type={show ? 'text' : 'password'} autoComplete={signup ? 'new-password' : 'current-password'} value={password} onChange={e => setPassword(e.target.value)} /></label>
+        <button type="button" className="link" aria-pressed={show} onClick={() => setShow(!show)}>Show password</button>
         {error && <p className="error" role="alert">{error}</p>}
         <button disabled={busy}>{signup ? 'Sign up' : 'Log in'}</button>
       </form>
       <button className="link" onClick={() => { setSignup(!signup); setError('') }}>
         {signup ? 'I already have an account' : 'Create a new account'}
       </button>
+      </div>
     </main>
   )
 }
@@ -58,7 +70,7 @@ function App() {
     const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s))
     return () => data.subscription.unsubscribe()
   }, [])
-  if (session === undefined) return <p className="auth">Loading…</p>
+  if (session === undefined) return <p className="loading">Loading…</p>
   return (
     <>
       {session ? <Lists key={session.user.id} email={(session.user.email ?? '').replace(USERNAME_DOMAIN, '')} /> : <Auth />}

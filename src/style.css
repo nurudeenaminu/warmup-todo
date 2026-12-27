@@ -1,13 +1,24 @@
-:root { color-scheme: light dark; --bg: #eef1f8; --card: #fff; --ink: #17203b; --soft: #5a6583; --line: #d5dbea; --accent: #2f46c8; --mark: #ffd84d; --bad: #b3123a; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0f1524; --card: #19223a; --ink: #edf1ff; --soft: #a3aecb; --line: #2d3855; --accent: #a5b6ff; --bad: #ff91a6; } }
+:root { color-scheme: light dark; --bg: #e9f2ee; --card: #fff; --ink: #102a26; --soft: #4f6b65; --line: #cbded7; --accent: #0b6e5f; --mark: #ffc857; --bad: #b3123a; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0b1a19; --card: #122826; --ink: #e9f7f2; --soft: #9bbdb4; --line: #25433f; --accent: #6bdcc0; --bad: #ff91a6; } }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg) repeating-linear-gradient(transparent 0 31px, #7d8cc41f 31px 32px); font: 1rem/1.5 'Atkinson Hyperlegible', system-ui, sans-serif; }
+body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg) radial-gradient(#3f8f7d38 1px, transparent 1.5px) 0 0 / 22px 22px; font: 1rem/1.5 'Atkinson Hyperlegible', system-ui, sans-serif; }
 header, main { max-width: 68rem; margin: auto; padding: 1rem; }
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 h1 { margin: 0 auto 0 0; font-size: 2.25rem; }
 h1::after { content: ''; display: block; height: .3rem; background: var(--mark); }
-.auth { max-width: 24rem; margin-top: 8vh; }
-.auth h1 { width: max-content; }
+.auth { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); max-width: 52rem; margin: 6vh auto 0; }
+.intro, .panel { padding: 2rem; border: 1px solid var(--line); }
+.intro { background: #0b4f45; color: #f1fffa; }
+.intro h1 { width: max-content; }
+.intro li { border: 0; display: flex; gap: .7rem; align-items: center; }
+.intro li::before { content: ''; width: 1.1rem; height: 1.1rem; border: 2px solid var(--mark); border-radius: 4px; }
+.intro .ticked { text-decoration: line-through; }
+.intro .ticked::before { background: var(--mark); }
+.panel { background: var(--card); }
+.panel h2 { margin-bottom: 1rem; }
+.panel form > .link { margin: -.5rem 0 .75rem; font-size: .9rem; }
+.panel form > button:last-child { width: 100%; margin-bottom: .75rem; }
+.loading { text-align: center; }
 label { display: block; margin-bottom: .75rem; }
 input, button { font: inherit; padding: .55rem .75rem; border-radius: 8px; }
 input { width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink); }

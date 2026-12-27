@@ -12,3 +12,8 @@ jobs:
         with: { node-version: 22 }
       - run: npm install
       - run: npm run build
+      - run: npm test
+        if: github.event_name == 'push'
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
