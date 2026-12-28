@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { ConfirmButton } from './ConfirmButton'
 import { Icon } from './Icon'
 import { supabase, type Item, type List } from './supabase'
 
@@ -91,6 +92,7 @@ function EditForm({ initial, max, onSave, onCancel }: { initial: string; max: nu
       <input autoFocus aria-label="Edit text" maxLength={max} value={value} onChange={e => setValue(e.target.value)} />
       <button>Save</button>
       <button type="button" className="link" onClick={onCancel}>Cancel</button>
+      {!value.trim() && <p className="error" role="alert">This cannot be empty.</p>}
     </form>
   )
 }
@@ -124,9 +126,9 @@ function ListCard({ list, items, run, onRemove }: { list: List; items: Item[]; r
         <div className="row">
           <h2>{list.name}</h2>
           <button className="tool" aria-label={`Rename ${list.name}`} title="Rename list" onClick={() => setRenaming(true)}><Icon name="nib" /></button>
-          <button className="tool" aria-label={`Delete ${list.name}`} title="Delete list" onClick={() => {
-            if (confirm(`Delete "${list.name}" and all its items?`)) void run(supabase.from('lists').delete().eq('id', list.id))
-          }}><Icon name="shredder" /></button>
+          <ConfirmButton title="Delete this list?" message={`"${list.name}" and all its items will be removed. This cannot be undone.`} action="Delete list"
+            onConfirm={() => void run(supabase.from('lists').delete().eq('id', list.id))}
+            trigger={{ className: 'tool', label: `Delete ${list.name}`, children: <Icon name="shredder" /> }} />
         </div>
       )}
       <p><mark>{open} open</mark> {items.length - open} of {items.length} done</p>
@@ -137,7 +139,9 @@ function ListCard({ list, items, run, onRemove }: { list: List; items: Item[]; r
           <button key={f} className="link" aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>
         ))}
         {items.length > open && (
-          <button className="link" onClick={() => run(supabase.from('items').delete().eq('list_id', list.id).eq('done', true))}>Clear completed</button>
+          <ConfirmButton title="Clear completed items?" message={`${items.length - open} finished item(s) in "${list.name}" will be removed. This cannot be undone.`} action="Clear them"
+            onConfirm={() => void run(supabase.from('items').delete().eq('list_id', list.id).eq('done', true))}
+            trigger={{ className: 'link', children: 'Clear completed' }} />
         )}
       </div>
       <ul>{shown.map((item, n) => <ItemRow key={item.id} item={item} run={run} onRemove={onRemove}

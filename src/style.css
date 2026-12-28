@@ -1,6 +1,13 @@
 :root { color-scheme: light; --bg: #e9f2ee; --card: #fff; --ink: #102a26; --soft: #4f6b65; --line: #cbded7; --accent: #0b6e5f; --mark: #ffc857; --bad: #b3123a; }
 :root[data-theme=dark] { color-scheme: dark; --bg: #0b1a19; --card: #122826; --ink: #e9f7f2; --soft: #9bbdb4; --line: #25433f; --accent: #6bdcc0; --bad: #ff91a6; }
 .topbar { display: flex; justify-content: flex-end; align-items: center; gap: .75rem; padding: .5rem 1rem 0; }
+.confirm { max-width: min(24rem, 92vw); padding: 1.25rem; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-top: .35rem solid var(--bad); border-radius: 10px; }
+.confirm::backdrop { background: #04100ecc; }
+.confirm h3 { margin: 0 0 .5rem; }
+.confirm p { overflow-wrap: anywhere; }
+.confirm .row { justify-content: flex-end; }
+.confirm .quiet { background: none; color: var(--ink); border-color: var(--soft); }
+.confirm .danger { background: var(--bad); color: var(--card); }
 .topbar a { text-decoration: none; }
 a { color: var(--accent); }
 .guide { max-width: 40rem; }
