@@ -58,10 +58,12 @@ function Auth() {
         {error && <p className="error" role="alert">{error}</p>}
         <button disabled={busy}>{signup ? 'Sign up' : 'Log in'}</button>
       </form>
-      <button className="github" onClick={async () => {
-        const { error } = await supabase.auth.signInWithOAuth({ provider: 'github', options: { redirectTo: window.location.origin } })
-        if (error) setError('GitHub sign-in could not start. Try again.')
-      }}>Continue with GitHub</button>
+      {(['google', 'github'] as const).map(provider => (
+        <button key={provider} className="oauth" onClick={async () => {
+          const { error } = await supabase.auth.signInWithOAuth({ provider, options: { redirectTo: window.location.origin } })
+          if (error) setError('That sign-in could not start. Try again.')
+        }}>Continue with {provider === 'google' ? 'Google' : 'GitHub'}</button>
+      ))}
       <button className="link" onClick={() => { setSignup(!signup); setError('') }}>
         {signup ? 'I already have an account' : 'Create a new account'}
       </button>

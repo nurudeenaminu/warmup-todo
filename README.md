@@ -16,7 +16,7 @@ This is a shared demo account. Please do not store anything private in it.
 
 ## Features
 
-- Sign up and log in with a username or an email address, or continue with GitHub. Sessions survive page refreshes.
+- Sign up and log in with a username or an email address, or continue with Google or GitHub. Sessions survive page refreshes.
 - Create, rename and delete lists, with a confirmation before a list is removed.
 - Add, edit, complete and delete items. Completed items are struck through and moved to the bottom.
 - Open counts and a progress bar on every list.
@@ -51,7 +51,7 @@ You need Node 22 and a Supabase project.
 2. In Authentication settings, turn off **Confirm email**.
 3. Copy `.env.example` to `.env` and add your project URL and publishable key.
 
-For GitHub sign-in, create a GitHub OAuth app with the callback URL `https://YOUR-PROJECT.supabase.co/auth/v1/callback`, enable the GitHub provider in Supabase with its client ID and secret, and add your app addresses to the Supabase redirect URLs.
+For GitHub and Google sign-in, create an OAuth app (GitHub) or OAuth client (Google Cloud) with the callback URL `https://YOUR-PROJECT.supabase.co/auth/v1/callback`, enable each provider in Supabase with its client ID and secret, and add your app addresses to the Supabase redirect URLs.
 
 4. Run `npm install`, then `npm run dev`.
 
@@ -60,7 +60,7 @@ To deploy your own copy, create a Cloudflare Pages project with build command `n
 ## Known issues
 
 - Email addresses are not verified and there is no password reset. Username accounts have no recovery route.
-- Because addresses are unverified, someone could register an email they do not own, and a later GitHub sign-in with that address may join the same account.
+- Because addresses are unverified, someone could register an email they do not own, and a later Google or GitHub sign-in with that address may join the same account.
 - Up to 1000 lists and 1000 items are loaded per user.
 - Changes made on another device appear after a refresh or your next change.
 - Open and done items are reordered within their own groups.

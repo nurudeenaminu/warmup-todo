@@ -1,7 +1,7 @@
 import { Icon } from './Icon'
 
 const steps: [Parameters<typeof Icon>[0]['name'], string, string][] = [
-  ['door', 'Sign in', 'Create an account with a username or email, or continue with GitHub. Your lists are private to you.'],
+  ['door', 'Sign in', 'Create an account with a username or email, or continue with Google or GitHub. Your lists are private to you.'],
   ['tally', 'Make a list', 'Type a name in "New list name" and press Create list. The pen renames it and the shredder deletes it, after asking you first.'],
   ['tally', 'Add and finish items', 'Type into "New item" and press Add. Tick the box when done, and untick it to reopen. Finished items move to the bottom.'],
   ['nib', 'Edit or remove', 'The pen changes an item\'s text. The scissors delete it, and Undo brings it back.'],
