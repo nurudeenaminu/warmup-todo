@@ -12,6 +12,8 @@
 .confirm.share > .row { justify-content: flex-start; margin-bottom: .75rem; }
 .confirm.share div { overflow-wrap: anywhere; }
 button[title="Share list"] { width: auto; min-width: 2.4rem; padding: 0 .4rem; }
+.row:has(> h2) { justify-content: flex-end; }
+.row > h2 { flex-basis: 100%; }
 .topbar a { text-decoration: none; }
 a { color: var(--accent); }
 .guide { max-width: 40rem; }
