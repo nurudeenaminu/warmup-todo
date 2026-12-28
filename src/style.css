@@ -8,7 +8,10 @@
 .confirm .row { justify-content: flex-end; }
 .confirm .quiet { background: none; color: var(--ink); border-color: var(--soft); }
 .confirm .danger { background: var(--bad); color: var(--card); }
-summary { cursor: pointer; color: var(--accent); margin-bottom: .5rem; }
+.confirm.share { width: min(24rem, 92vw); border-top-color: var(--accent); }
+.confirm.share > .row { justify-content: flex-start; margin-bottom: .75rem; }
+.confirm.share div { overflow-wrap: anywhere; }
+button[title="Share list"] { width: auto; min-width: 2.4rem; padding: 0 .4rem; }
 .topbar a { text-decoration: none; }
 a { color: var(--accent); }
 .guide { max-width: 40rem; }

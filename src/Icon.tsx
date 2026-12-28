@@ -8,6 +8,7 @@ const paths = {
   grip: 'M4 8h16M4 12h10M4 16h16',
   lamp: 'M8 3h8l3 9H5zM12 12v8M8 21h8',
   crescent: 'M15 3a9 9 0 106 13A8 8 0 0115 3zM19 4v4M17 6h4',
+  share: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-9 14-9 14 0M19 7v8M15 11h8',
   tally: 'M5 5v14M10 5v14M15 5v14M2 16L19 8',
 }
 

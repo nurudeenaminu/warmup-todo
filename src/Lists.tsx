@@ -126,6 +126,7 @@ function ListCard({ list, items, run, onRemove, userId, reload }: { list: List; 
       ) : (
         <div className="row">
           <h2>{list.name}</h2>
+          <Share list={list} userId={userId} reload={reload} />
           {list.user_id === userId && <>
           <button className="tool" aria-label={`Rename ${list.name}`} title="Rename list" onClick={() => setRenaming(true)}><Icon name="nib" /></button>
           <ConfirmButton title="Delete this list?" message={`"${list.name}" and all its items will be removed. This cannot be undone.`} action="Delete list"
@@ -136,7 +137,6 @@ function ListCard({ list, items, run, onRemove, userId, reload }: { list: List; 
       )}
       <p><mark>{open} open</mark> {items.length - open} of {items.length} done</p>
       <progress max={items.length || 1} value={items.length - open} aria-label={`${list.name} progress`} />
-      <Share list={list} userId={userId} reload={reload} />
       <AddForm label="New item" button="Add" max={500} onAdd={text => run(supabase.from('items').insert({ list_id: list.id, text }))} />
       <div className="row">
         {(['All', 'Open', 'Done'] as const).map(f => (
