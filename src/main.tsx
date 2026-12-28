@@ -88,7 +88,7 @@ function App() {
   return (
     <>
       <ThemeToggle />
-      {hash === '#guide' ? <Guide /> : session ? <Lists key={session.user.id} email={(session.user.email ?? '').replace(USERNAME_DOMAIN, '')} /> : <Auth />}
+      {hash === '#guide' ? <Guide /> : session ? <Lists key={session.user.id} userId={session.user.id} email={(session.user.email ?? '').replace(USERNAME_DOMAIN, '')} /> : <Auth />}
       <footer>Built by Group 69 · <a href="/privacy">Privacy policy</a></footer>
     </>
   )

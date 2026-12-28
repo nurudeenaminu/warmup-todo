@@ -8,6 +8,7 @@
 .confirm .row { justify-content: flex-end; }
 .confirm .quiet { background: none; color: var(--ink); border-color: var(--soft); }
 .confirm .danger { background: var(--bad); color: var(--card); }
+summary { cursor: pointer; color: var(--accent); margin-bottom: .5rem; }
 .topbar a { text-decoration: none; }
 a { color: var(--accent); }
 .guide { max-width: 40rem; }

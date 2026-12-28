@@ -8,6 +8,8 @@ const steps: [Parameters<typeof Icon>[0]['name'], string, string][] = [
   ['hourglass', 'Set due dates', 'Pick a date under an item. Unfinished items past their date are marked Overdue.'],
   ['grip', 'Reorder', 'Drag the three-line grip onto another item, or focus it and press the up or down arrow.'],
   ['boomerang', 'Filter and tidy', 'Show All, Open or Done. Clear completed removes every finished item in that list, with no undo.'],
+  ['grip', 'Share a list', 'Open Share on a list you own and add a username or email. That person can view and change its items. Only you can rename, delete or share it.'],
+  ['tally', 'Use the keyboard', 'Tab and Shift+Tab move between controls. Enter presses buttons and submits. Space ticks a box. Escape closes a dialog or cancels an edit. Arrow keys move an item when its grip is focused.'],
   ['lamp', 'Change the theme', 'Use the button at the top to switch between light and dark.'],
 ]
 

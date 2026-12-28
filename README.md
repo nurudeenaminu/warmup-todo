@@ -20,6 +20,7 @@ This is a shared demo account. Please do not store anything private in it.
 - Create, rename and delete lists, with a confirmation before a list is removed.
 - Add, edit, complete and delete items. Completed items are struck through and moved to the bottom.
 - Open counts and a progress bar on every list.
+- Share a list with another user. They can view and change its items; only the owner can rename, delete or share it.
 - A built-in "How it works" walkthrough.
 - Due dates with overdue highlighting.
 - All, Open and Done filters, plus "Clear completed".
@@ -29,7 +30,7 @@ This is a shared demo account. Please do not store anything private in it.
 
 ## Security
 
-- **Isolation lives in the database.** Row Level Security limits every read and write to the owner. A composite foreign key stops an item from being attached to another user's list. See [`supabase/schema.sql`](supabase/schema.sql).
+- **Isolation lives in the database.** Row Level Security limits every read and write to the owner and the people the owner has shared a list with. A composite foreign key stops an item from being attached to another user's list. See [`supabase/schema.sql`](supabase/schema.sql).
 - **Passwords** are hashed by Supabase Auth and never stored by this app.
 - **Secrets** stay out of the repository. The browser uses only the publishable key, supplied at build time.
 - **Transport and headers:** HTTPS only, with a Content Security Policy in [`public/_headers`](public/_headers).
@@ -47,7 +48,7 @@ This is a shared demo account. Please do not store anything private in it.
 
 You need Node 22 and a Supabase project.
 
-1. Run `supabase/schema.sql` in the Supabase SQL editor.
+1. Run `supabase/schema.sql`, then `supabase/sharing.sql`, in the Supabase SQL editor.
 2. In Authentication settings, turn off **Confirm email**.
 3. Copy `.env.example` to `.env` and add your project URL and publishable key.
 
